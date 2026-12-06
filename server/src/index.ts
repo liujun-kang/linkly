@@ -222,7 +222,7 @@ app.listen(PORT, () => {
   try {
     ensureDemoData();
   } catch (err) {
-    console.error('演示数据初始化失败：', err);
+    console.error('初始数据初始化失败：', err);
   }
   console.log(`Linkly API 已启动: http://localhost:${PORT}`);
 });

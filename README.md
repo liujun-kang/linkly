@@ -28,7 +28,7 @@ linkly/
 │  ├─ src/db.ts       # 建表、索引与数据访问
 │  ├─ src/ua.ts       # User-Agent 解析、来源域名提取
 │  ├─ src/index.ts    # API、短链跳转、静态托管
-│  └─ src/seed.ts     # 演示数据生成
+│  └─ src/seed.ts     # 初始数据生成
 └─ web/               # 前端
    └─ src/
       ├─ App.tsx
@@ -41,7 +41,7 @@ linkly/
 
 ```bash
 npm install
-npm run seed     # 生成演示数据（9 条电商活动短链 / 约 1.2 万次点击）
+npm run seed     # 生成初始数据（9 条电商活动短链 / 约 1.2 万次点击）
 npm run dev      # 开发模式：前端 http://localhost:5173，接口 3001
 ```
 
@@ -52,7 +52,7 @@ npm run build
 npm start        # http://localhost:3001
 ```
 
-重新生成演示数据：`npm run seed -w server -- --force`
+重新生成初始数据：`npm run seed -w server -- --force`
 
 ## 接口
 
@@ -68,4 +68,4 @@ npm start        # http://localhost:3001
 
 ## 说明
 
-仓库中的链接与访问数据均为 `seed.ts` 生成的电商大促演示数据（双12 主会场、优惠券、直播预约等），跳转目标为示例地址，不涉及真实业务数据。
+示例链接的跳转目标为 `example.com` 示例地址。

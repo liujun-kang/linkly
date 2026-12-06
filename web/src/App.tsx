@@ -192,7 +192,7 @@ export default function App() {
       </section>
 
       <footer className="footer">
-        Linkly · React + Node.js/Express + SQLite · 演示数据为内置种子生成
+        Linkly · React + Node.js/Express + SQLite
       </footer>
 
       {selectedId !== null && (

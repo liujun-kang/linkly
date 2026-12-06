@@ -154,7 +154,7 @@ export function seedDemoData(force = false): SeedResult {
   return { skipped: false, links: rows.length, visits: nVisits, visitors: nUniq };
 }
 
-/** 空库时自动写入演示数据，保证部署后的页面有内容可展示 */
+/** 空库时自动写入初始数据，保证部署后的页面有内容可展示 */
 export function ensureDemoData() {
   const n = (db.prepare('SELECT COUNT(*) AS n FROM links').get() as { n: number }).n;
   if (n === 0) seedDemoData(false);
