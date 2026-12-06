@@ -1,9 +1,15 @@
 import Database from 'better-sqlite3';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import crypto from 'node:crypto';
 
-const dataDir = process.env.DATA_DIR ?? path.resolve(process.cwd(), 'data');
+// 生产环境运行在只读的应用目录中，数据文件放到系统临时目录
+const defaultDir =
+  process.env.NODE_ENV === 'production'
+    ? path.join(os.tmpdir(), 'linkly-data')
+    : path.resolve(process.cwd(), 'data');
+const dataDir = process.env.DATA_DIR ?? defaultDir;
 fs.mkdirSync(dataDir, { recursive: true });
 
 export const db = new Database(path.join(dataDir, 'linkly.db'));

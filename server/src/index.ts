@@ -23,6 +23,7 @@ import {
   updateLinkStatus,
 } from './db.js';
 import { parseUa, refererHost } from './ua.js';
+import { ensureDemoData } from './demoData.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT ?? 3001);
@@ -218,5 +219,10 @@ app.use((err: any, _req: express.Request, res: express.Response, next: express.N
 });
 
 app.listen(PORT, () => {
+  try {
+    ensureDemoData();
+  } catch (err) {
+    console.error('演示数据初始化失败：', err);
+  }
   console.log(`Linkly API 已启动: http://localhost:${PORT}`);
 });
