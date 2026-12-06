@@ -36,15 +36,15 @@ export function seedDemoData(force = false): SeedResult {
   }
 
   const links = [
-    { code: '1212', title: '双12主会场', url: 'https://example.com/campaign/1212', daysAgo: 14, weight: 7 },
-    { code: 'coupon', title: '满300减80 优惠券', url: 'https://example.com/coupon/300-80', daysAgo: 11, weight: 5 },
-    { code: 'live', title: '12.12 直播预约', url: 'https://example.com/room/1212', daysAgo: 8, weight: 4 },
-    { code: 'new', title: '冬季新品首发', url: 'https://example.com/new-arrival/winter', daysAgo: 19, weight: 3 },
-    { code: 'lottery', title: '加购抽奖活动', url: 'https://example.com/lottery', daysAgo: 6, weight: 3 },
-    { code: 'member', title: '会员日专享价', url: 'https://example.com/member-day', daysAgo: 27, weight: 2 },
-    { code: 'store', title: '附近门店导购', url: 'https://example.com/store-locator', daysAgo: 34, weight: 2 },
-    { code: 'help', title: '售后与退换货指南', url: 'https://example.com/return-policy', daysAgo: 45, weight: 1 },
-    { code: 'app', title: 'App 下载引导页', url: 'https://example.com/app', daysAgo: 52, weight: 2 },
+    { code: '1212', title: '双12主会场', url: 'https://example.com/?campaign=1212', daysAgo: 14, weight: 7 },
+    { code: 'coupon', title: '满300减80 优惠券', url: 'https://example.com/?coupon=300-80', daysAgo: 11, weight: 5 },
+    { code: 'live', title: '12.12 直播预约', url: 'https://example.com/?live=1212', daysAgo: 8, weight: 4 },
+    { code: 'new', title: '冬季新品首发', url: 'https://example.com/?new-arrival=winter', daysAgo: 19, weight: 3 },
+    { code: 'lottery', title: '加购抽奖活动', url: 'https://example.com/?lottery=1', daysAgo: 6, weight: 3 },
+    { code: 'member', title: '会员日专享价', url: 'https://example.com/?member-day=1', daysAgo: 27, weight: 2 },
+    { code: 'store', title: '附近门店导购', url: 'https://example.com/?store=locator', daysAgo: 34, weight: 2 },
+    { code: 'help', title: '售后与退换货指南', url: 'https://example.com/?help=return-policy', daysAgo: 45, weight: 1 },
+    { code: 'app', title: 'App 下载引导页', url: 'https://example.com/?app=download', daysAgo: 52, weight: 2 },
   ];
 
   const insertLink = db.prepare(
