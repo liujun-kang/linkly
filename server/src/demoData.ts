@@ -36,15 +36,15 @@ export function seedDemoData(force = false): SeedResult {
   }
 
   const links = [
-    { code: 'prd', title: '产品需求文档 v2.1', url: 'https://docs.qq.com/doc/DU2xQbG1hY2N0Z0Zz', daysAgo: 46, weight: 3 },
-    { code: 'onboard', title: '新人入职指引', url: 'https://www.yuque.com/linkly/team/onboarding', daysAgo: 38, weight: 2 },
-    { code: 'autumn', title: '秋季活动落地页', url: 'https://linkly-demo.example.com/campaign/autumn-2024', daysAgo: 24, weight: 5 },
-    { code: 'repo', title: 'GitHub 开源主页', url: 'https://github.com/linkly-demo/linkly', daysAgo: 60, weight: 1 },
-    { code: 'survey', title: '内测用户问卷', url: 'https://wj.qq.com/s2/1489201/linkly-beta', daysAgo: 15, weight: 4 },
-    { code: 'design', title: '设计规范 v3.0', url: 'https://www.figma.com/file/9xKq2mLinkly/design-system', daysAgo: 33, weight: 2 },
-    { code: 'demo', title: '产品演示视频', url: 'https://www.bilibili.com/video/BV1LinklyDemo', daysAgo: 20, weight: 3 },
-    { code: 'jobs', title: '内推岗位合集', url: 'https://linkly-demo.example.com/jobs', daysAgo: 9, weight: 2 },
-    { code: 'release', title: '版本更新日志', url: 'https://linkly-demo.example.com/changelog', daysAgo: 12, weight: 1 },
+    { code: '1212', title: '双12主会场', url: 'https://m.example-shop.com/campaign/1212', daysAgo: 14, weight: 7 },
+    { code: 'coupon', title: '满300减80 优惠券', url: 'https://m.example-shop.com/coupon/300-80', daysAgo: 11, weight: 5 },
+    { code: 'live', title: '12.12 直播预约', url: 'https://live.example-shop.com/room/1212', daysAgo: 8, weight: 4 },
+    { code: 'new', title: '冬季新品首发', url: 'https://m.example-shop.com/new-arrival/winter', daysAgo: 19, weight: 3 },
+    { code: 'lottery', title: '加购抽奖活动', url: 'https://m.example-shop.com/lottery', daysAgo: 6, weight: 3 },
+    { code: 'member', title: '会员日专享价', url: 'https://m.example-shop.com/member-day', daysAgo: 27, weight: 2 },
+    { code: 'store', title: '附近门店导购', url: 'https://m.example-shop.com/store-locator', daysAgo: 34, weight: 2 },
+    { code: 'help', title: '售后与退换货指南', url: 'https://help.example-shop.com/return-policy', daysAgo: 45, weight: 1 },
+    { code: 'app', title: 'App 下载引导页', url: 'https://m.example-shop.com/app', daysAgo: 52, weight: 2 },
   ];
 
   const insertLink = db.prepare(
@@ -64,20 +64,20 @@ export function seedDemoData(force = false): SeedResult {
   });
 
   const referers: [string, number][] = [
-    ['直接访问', 30],
-    ['mp.weixin.qq.com', 24],
-    ['feishu.cn', 13],
-    ['weibo.com', 8],
-    ['zhihu.com', 7],
-    ['www.google.com', 6],
-    ['www.baidu.com', 5],
-    ['其他', 7],
+    ['www.douyin.com', 25],
+    ['www.xiaohongshu.com', 19],
+    ['mp.weixin.qq.com', 18],
+    ['直接访问', 16],
+    ['weibo.com', 6],
+    ['www.kuaishou.com', 6],
+    ['www.baidu.com', 4],
+    ['其他', 6],
   ];
 
   const micro = (seed: number) => mulberry32(seed);
 
   // 访客池：控制重复访问比例，使“独立访客”< 总点击数
-  const VISITOR_POOL = 5200;
+  const VISITOR_POOL = 9000;
   const visitors = Array.from({ length: VISITOR_POOL }, (_, i) => `v${i.toString(36).padStart(4, '0')}`);
   const pickVisitor = () => visitors[Math.floor(rand() * VISITOR_POOL)];
 
@@ -89,17 +89,17 @@ export function seedDemoData(force = false): SeedResult {
     date.setDate(date.getDate() - d);
     const weekday = date.getDay();
     const weekendFactor = weekday === 0 || weekday === 6 ? 0.62 : 1;
-    // 整体缓慢增长的曲线，最后一周有一次活动高峰
-    const growth = 90 + (DAYS - d) * 7;
-    const campaignBoost = d <= 6 ? 170 : d <= 13 ? 70 : 0;
+    // 大促前流量逐日爬升，越靠近 12.12 增幅越明显
+    const growth = 150 + (DAYS - d) * 12;
+    const campaignBoost = d <= 6 ? 420 : d <= 13 ? 180 : 0;
     const base = Math.round((growth + campaignBoost) * weekendFactor * (0.82 + rand() * 0.36));
 
     const weights = rows
       .filter((l) => date.getTime() >= l.created.getTime() - 86400000)
       .map((l) => {
         let w = l.weight;
-        if (d <= 6 && l.code === 'autumn') w += 6;
-        if (d <= 13 && l.code === 'survey') w += 4;
+        if (d <= 6 && (l.code === '1212' || l.code === 'live')) w += 8;
+        if (d <= 13 && (l.code === 'coupon' || l.code === 'lottery')) w += 5;
         return { l, w };
       });
     const sumW = weights.reduce((s, x) => s + x.w, 0);
@@ -114,22 +114,22 @@ export function seedDemoData(force = false): SeedResult {
         ts.setHours(hour, minute, Math.floor(r() * 60), 0);
 
         const device = weighted<'手机' | '桌面' | '平板'>([
-          ['手机', 66],
-          ['桌面', 28],
-          ['平板', 6],
+          ['手机', 86],
+          ['桌面', 10],
+          ['平板', 4],
         ]);
 
         let os: string;
         let browser: string;
         if (device === '手机') {
-          os = weighted([['iOS', 52], ['Android', 48]]);
-          browser = weighted([['微信', 58], ['Safari', 18], ['Chrome', 16], ['其他', 8]]);
+          os = weighted([['iOS', 44], ['Android', 56]]);
+          browser = weighted([['微信', 42], ['Chrome', 22], ['Safari', 14], ['其他', 22]]);
         } else if (device === '平板') {
-          os = weighted([['iOS', 70], ['Android', 30]]);
-          browser = weighted([['Safari', 55], ['微信', 25], ['Chrome', 20]]);
+          os = weighted([['iOS', 62], ['Android', 38]]);
+          browser = weighted([['Safari', 46], ['微信', 28], ['Chrome', 26]]);
         } else {
-          os = weighted([['Windows 10/11', 70], ['macOS', 26], ['Linux', 4]]);
-          browser = weighted([['Chrome', 52], ['Edge', 20], ['Safari', 12], ['Firefox', 9], ['微信', 7]]);
+          os = weighted([['Windows 10/11', 72], ['macOS', 26], ['Linux', 2]]);
+          browser = weighted([['Chrome', 55], ['Edge', 18], ['Safari', 11], ['微信', 10], ['Firefox', 6]]);
         }
 
         insertVisit.run(
